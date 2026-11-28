@@ -21,7 +21,7 @@ output "quarantine_security_group_id" {
 
 output "ec2_ami_id" {
   description = "Amazon Linux 2023 AMI ID"
-  value       = data.aws_ami.amazon_linux.id
+  value       = aws_instance.test_instance.ami
 }
 
 output "ec2_public_ip" {
