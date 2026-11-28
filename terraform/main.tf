@@ -91,7 +91,7 @@ resource "aws_key_pair" "kali" {
 
 # EC2 test instance
 resource "aws_instance" "test_instance" {
-  ami           = data.aws_ami.amazon_linux.id
+  ami           = "ami-0593d733c2fc5bd2e" # data.aws_ami.amazon_linux.id
   instance_type = var.instance_type
 
   subnet_id = data.aws_subnet.selected.id
