@@ -63,6 +63,34 @@ resource "aws_iam_role_policy" "lambda_policy" {
         Effect   = "Allow",
         Action   = "sns:Publish"
         Resource = aws_sns_topic.security_alerts.arn
+      },
+      # Read EC2 instance and security group configuration
+      {
+        Sid    = "DescribeEC2Resources"
+        Effect = "Allow"
+        Action = [
+          "ec2:DescribeInstances",
+          "ec2:DescribeSecurityGroups"
+        ]
+        Resource = "*"
+      },
+      # Replace security group on the designated network interface
+      {
+        Sid    = "QuarantineTargetNetworkInterface"
+        Effect = "Allow"
+        Action = [
+          "ec2:ModifyNetworkInterfaceAttribute"
+        ]
+        Resource = "arn:aws:ec2:ap-south-1:*:network-interface/eni-0d8331e2b9b49cb83"
+      },
+      # Update incident response status and evidence
+      {
+        Sid    = "DynamoDBIncidentUpdate"
+        Effect = "Allow"
+        Action = [
+          "dynamodb:UpdateItem"
+        ]
+        Resource = aws_dynamodb_table.ec2_security_incidents.arn
       }
     ]
   })
@@ -94,6 +122,10 @@ resource "aws_lambda_function" "ssh_detector_lambda" {
       SNS_TOPIC_ARN        = aws_sns_topic.security_alerts.arn
       FAILURE_THRESHOLD    = "5"
       WINDOW_SECONDS       = "300"
+
+      TARGET_INSTANCE_ID           = "i-0dd9569305658ef77"
+      QUARANTINE_SECURITY_GROUP_ID = "sg-00e3b1eee0033a00e"
+      RESPONSE_MODE                = "ALERT_ONLY"
     }
   }
   depends_on = [
