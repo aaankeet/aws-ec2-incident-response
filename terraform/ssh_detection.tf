@@ -1,8 +1,8 @@
 # Package the python code
 data "archive_file" "ssh_detection_package" {
   type        = "zip"
-  source_file = "${path.module}/scripts/detection.py"
-  output_path = "${path.module}/scripts/detection.zip"
+  source_file = "${path.module}/../scripts/detection.py"
+  output_path = "${path.module}/../scripts/detection.zip"
 }
 
 # Lambda execution role
@@ -78,8 +78,8 @@ resource "aws_lambda_function" "ssh_detector_lambda" {
   function_name = "${var.project_name}-ssh-authentication-detection"
   role          = aws_iam_role.lambda_execution_role.arn
 
-  filename         = "${path.module}/scripts/detection.zip"
-  source_code_hash = filebase64sha256("${path.module}/scripts/detection.zip")
+  filename         = data.archive_file.ssh_detection_package.output_path
+  source_code_hash = data.archive_file.ssh_detection_package.output_base64sha256
 
   handler = "detection.lambda_handler"
   runtime = "python3.12"
