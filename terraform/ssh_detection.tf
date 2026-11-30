@@ -130,8 +130,8 @@ resource "aws_lambda_function" "ssh_detector_lambda" {
       FAILURE_THRESHOLD    = "5"
       WINDOW_SECONDS       = "300"
 
-      TARGET_INSTANCE_ID           = "i-0dd9569305658ef77"
-      EXPECTED_SECURITY_GROUP_ID   = "sg-0acbedf95d228e867"
+      TARGET_INSTANCE_ID           = "TEST_INSTANCE_ID"
+      EXPECTED_SECURITY_GROUP_ID   = aws_security_group.ec2_normal
       QUARANTINE_SECURITY_GROUP_ID = aws_security_group.ec2_quarantine.id
       RESPONSE_MODE                = "ALERT_ONLY"
     }
