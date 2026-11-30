@@ -244,7 +244,7 @@ Additional Terraform files may be present depending on how resources are organiz
 1. Clone the repository:
 
 ```bash
-git clone YOUR_REPOSITORY_URL
+git clone https://github.com/aaankeet/aws-ec2-incident-response.git
 cd aws-ec2-incident-response
 ```
 
