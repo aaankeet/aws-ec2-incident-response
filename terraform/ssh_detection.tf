@@ -131,7 +131,7 @@ resource "aws_lambda_function" "ssh_detector_lambda" {
       WINDOW_SECONDS       = "300"
 
       TARGET_INSTANCE_ID           = "TEST_INSTANCE_ID"
-      EXPECTED_SECURITY_GROUP_ID   = aws_security_group.ec2_normal
+      EXPECTED_SECURITY_GROUP_ID   = aws_security_group.ec2_normal.id
       QUARANTINE_SECURITY_GROUP_ID = aws_security_group.ec2_quarantine.id
       RESPONSE_MODE                = "ALERT_ONLY"
     }
